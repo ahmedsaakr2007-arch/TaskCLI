@@ -94,19 +94,27 @@ void listOpen() {
 
 void help() {
     cout << "TaskCLI - console task manager\n"
-         << "Usage: ./taskcli <command> [arguments]\n\n"
-         << "  add <id> <title> <priority> <due>   priority 1 high .. 3 low, due YYYY-MM-DD\n"
-         << "  done <id>                           close a task\n"
-         << "  list                                open tasks, highest priority first\n"
-         << "  help                                this text\n\n"
-         << "Tasks past their due date are marked [overdue]. Data is kept in taskcli.db.\n";
+         << "Usage: ./taskcli <command> [arguments]\n"
+         << "\n"
+         << "Command  Arguments                     What it does\n"
+         << "-------------------------------------------------------------------------------\n"
+         << "add      <id> <title> <priority> <due> Adds a task. Priority 1 high, 2 normal, 3 low;\n"
+         << "                                       due date YYYY-MM-DD\n"
+         << "done     <id>                          Closes a task\n"
+         << "list     -                             open tasks in fixed columns: priority, id,\n"
+         << "                                       due date, title, sorted by priority then due\n"
+         << "                                       date. Anything past its due date is marked\n"
+         << "                                       [overdue]\n"
+         << "help     -                             The command table (also --help)\n"
+         << "-------------------------------------------------------------------------------\n"
+         << "Data is kept in taskcli.db.\n";
 }
 
 int main(int argc, char** argv) {
     load();
     if (argc < 2) { help(); return 0; }
     string cmd = argv[1];
-    if (cmd == "help") { help(); return 0; }
+    if (cmd == "help" || cmd == "--help" || cmd == "-h") { help(); return 0; }
     if (cmd == "add") {
         if (argc < 6) { cout << "Usage: add <id> <title> <priority> <due>\n"; return 1; }
         int p = stoi(argv[4]);
