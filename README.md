@@ -72,6 +72,10 @@ Saved to `taskcli.db` next to the program, one line per task. Delete the file to
 
 No reminders, no tags or projects, no editing a task after it is added, and one user per file.
 
+## Licence
+
+MIT, in [LICENSE](LICENSE).
+
 ## Author
 
 Ahmed Sakr - [GitHub](https://github.com/ahmedsaakr2007-arch) - [LinkedIn](https://www.linkedin.com/in/ahmed-sakr-b8b1473a2)
