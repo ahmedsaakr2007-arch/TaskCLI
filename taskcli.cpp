@@ -1,3 +1,4 @@
+#error "gate proof: this line must stop the build"
 // TaskCLI - task manager in C++
 #include <algorithm>
 #include <ctime>
